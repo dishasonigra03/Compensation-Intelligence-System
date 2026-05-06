@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Salary {
+  id                 String   @id @default(cuid())
+  company            String
+  role               String
+  level              String
+  location           String
+  experience_years   Int
+  base_salary        Float
+  bonus              Float    @default(0)
+  stock              Float    @default(0)
+  total_compensation Float
+  confidence_score   Float
+  created_at         DateTime @default(now())
+}
